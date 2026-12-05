@@ -1,0 +1,62 @@
+* { box-sizing: border-box }
+:root { color-scheme: light; font: 100%/1.45 Inter, system-ui, sans-serif; color: #242135; background: #f7f7fa }
+body { margin: 0 }
+button, select, input { font: inherit }
+a { color: inherit; text-decoration: none }
+button, select { cursor: pointer }
+button:disabled { cursor: default }
+:focus-visible { outline: 3px solid #7352e0; outline-offset: 3px }
+header { background: #fff; border-bottom: 1px solid #dfdee6 }
+.top, main { width: min(76rem, 100%); margin: auto; padding-inline: clamp(1rem, 4vw, 3.5rem) }
+.top { min-height: 4.5rem; display: flex; justify-content: space-between; align-items: center }
+.brand, .cart-link { display: inline-flex; align-items: center; gap: .45rem; font-weight: 720 }
+.brand { letter-spacing: -.05em; font-size: 1.35rem }
+.brand span:last-child { color: #7152b1; font-weight: 500 }
+.mark { width: 1.55rem; height: 1.55rem; border-radius: .4rem; background: repeating-linear-gradient(120deg, #6741ab 0 5px, #d5c3fa 5px 9px); margin-right: .18rem }
+.cart-link { font-size: .9rem }
+#item-count { border-radius: 2rem; background: #e9e1fa; padding: .12rem .55rem; font-variant-numeric: tabular-nums }
+main { padding-block: clamp(1.7rem, 4vw, 3.8rem) 4rem }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(2.5rem, 5vw, 4.6rem); letter-spacing: -.065em; line-height: 1.1; margin-bottom: clamp(1.4rem, 3vw, 2.5rem) }
+h2 { letter-spacing: -.035em; font-size: 1.35rem; line-height: 1.25 }
+form { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(17rem, 1fr); align-items: start; gap: 1.25rem }
+#catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem }
+.card, section { background: #fff; border: 1px solid #dfdee6; border-radius: 1.2rem }
+.card { padding: .55rem .55rem 1rem }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .8rem }
+.card h2 { margin: 1rem .5rem .85rem; font-size: clamp(1.1rem, 2vw, 1.45rem) }
+.product-controls { margin-inline: .5rem; display: flex; gap: .6rem; align-items: center; justify-content: space-between; flex-wrap: wrap }
+.price { font-size: 1.15rem }
+.stepper { display: inline-flex; align-items: center; border: 1px solid #dcd9e4; border-radius: .65rem; background: #faf9fc }
+.stepper button, .stepper input { border: 0; color: inherit; background: transparent; padding: 0; height: 2.45rem; text-align: center }
+.stepper button { width: 2.1rem; font-size: 1.2rem }
+.stepper button:disabled { color: #aaa4b5 }
+.stepper input { width: 2rem; appearance: textfield; -moz-appearance: textfield }
+.stepper input::-webkit-inner-spin-button { appearance: none }
+section { padding: clamp(1rem, 2.4vw, 1.65rem); scroll-margin-top: 1rem }
+#basket h2, #receipt h2 { font-size: 1.5rem }
+#empty, #items, #order-id { font-size: .92rem; color: #5e596b; margin-top: .75rem }
+#items { padding: 0; list-style: none }
+#items:empty { display: none }
+#method { border-top: 1px solid #e6e3ec; margin-top: 1.2rem; padding-top: 1.2rem }
+#method label { display: grid; gap: .45rem; font-size: .9rem; font-weight: 600 }
+select { appearance: none; width: 100%; border: 1px solid #c9c4d2; border-radius: .6rem; padding: .65rem 2rem .65rem .8rem; color: inherit; background: linear-gradient(45deg, transparent 50%, #574e65 50%) calc(100% - 1rem) 51% / 5px 5px no-repeat, linear-gradient(135deg, #574e65 50%, transparent 50%) calc(100% - .69rem) 51% / 5px 5px no-repeat, #fff }
+.amounts { margin-top: 1rem }
+.line { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .28rem 0 }
+.line strong { font-variant-numeric: tabular-nums; white-space: nowrap }
+.total, #details .line:last-child { margin-top: .55rem; padding-top: .8rem; border-top: 1px solid #e6e3ec; font-size: 1.12rem; font-weight: 700 }
+#submit, #reload { border: 0; border-radius: .7rem; width: 100%; padding: .8rem .65rem; margin-top: 1rem; font-weight: 650 }
+#submit { background: #482486; color: #fff }
+#submit:hover:enabled { background: #321767 }
+#submit:disabled { background: #e4ddf0; color: #61556f }
+#reload { background: #ece5f8; color: #432971 }
+#receipt { margin-top: .85rem; border-top: 4px solid #6f46ac }
+#order-id { overflow-wrap: anywhere; margin: .45rem 0 .85rem; font-family: ui-monospace, monospace }
+#notice:not(:empty), #error:not(:empty) { background: #fff1da; color: #763a0e; margin-top: .85rem; padding: .65rem; border-radius: .4rem }
+@media (max-width: 52rem) { form { grid-template-columns: 1fr } }
+@media (max-width: 34rem) {
+  #catalog { gap: .6rem }
+  .card { padding: .35rem .35rem .7rem }
+  .product-controls, .card h2 { margin-inline: .3rem }
+  .product-controls { align-items: flex-start; flex-direction: column }
+}

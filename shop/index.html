@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оформление заказа · Shop API</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f5f4ee; color: #172f2b; font: 1rem/1.5 Inter, system-ui, sans-serif }
+  main { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.04em }
+  form, section { padding: 1.5rem; border: 1px solid #cccfc4; border-radius: .75rem; background: #fff }
+  section { margin-top: 1rem }
+  h2 { margin: 0 0 .75rem; font-size: 1.25rem }
+  .product, .line { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .8rem 0; border-top: 1px solid #ddd }
+  input[type=number] { width: 4.5rem }
+  input, select, button { font: inherit; padding: .45rem .6rem }
+  button { border: 1px solid #1e5448; border-radius: .35rem; padding: .55rem 1rem; color: white; background: #1e5448; cursor: pointer }
+  button:disabled { opacity: .6 }
+  #method { margin: 1rem 0 }
+  #order-id { overflow-wrap: anywhere }
+  #notice { color: #7d370d; font-weight: 600 }
+</style>
+<main>
+  <h1>Оформление заказа</h1>
+  <form>
+    <h2>Корзина</h2>
+    <div id="catalog"></div>
+    <div id="method"></div>
+    <button id="submit" disabled>Оформить заказ</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <section id="receipt" aria-live="polite" hidden>
+    <h2><span id="action"></span> <span id="order-id"></span></h2>
+    <div id="details"></div>
+    <p id="notice"></p>
+    <button id="reload" type="button">Получить заказ по ID</button>
+  </section>
+</main>
+<script type="module" src="/checkout.js"></script>
+</html>

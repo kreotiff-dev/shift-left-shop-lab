@@ -1,0 +1,7 @@
+.venv/
+node_modules/
+__pycache__/
+.hypothesis/
+reports/
+tools/oasdiff.exe
+tools/LICENSE

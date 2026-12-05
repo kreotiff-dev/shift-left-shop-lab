@@ -1,0 +1,4 @@
+* text=auto
+contracts/*.yaml text eol=lf
+*.webp binary
+*.gz binary

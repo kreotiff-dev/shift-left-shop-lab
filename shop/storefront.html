@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аксессуары · TesterHub Store</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/storefront.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="brand" href="#catalog-title" aria-label="TesterHub Store, каталог"><span class="mark" aria-hidden="true"></span>TesterHub <span>Store</span></a>
+      <a class="cart-link" href="#basket">Корзина <span id="item-count">0</span></a>
+    </div>
+  </header>
+  <main>
+    <h1 id="catalog-title">Аксессуары</h1>
+    <form>
+      <div id="catalog" aria-labelledby="catalog-title"></div>
+      <aside>
+        <section id="basket" aria-labelledby="basket-title">
+          <h2 id="basket-title">Ваша корзина</h2>
+          <p id="empty">Выберите количество в карточке товара.</p>
+          <ul id="items"></ul>
+          <div id="method"></div>
+          <div class="amounts" aria-live="polite">
+            <div class="line"><span>Товары</span><strong id="subtotal">0 ₽</strong></div>
+            <div class="line"><span>Доставка</span><strong id="fee">0 ₽</strong></div>
+            <div class="line total"><span>К оформлению</span><strong id="estimate">0 ₽</strong></div>
+          </div>
+          <button id="submit" disabled>Оформить заказ</button>
+          <p id="error" role="alert"></p>
+        </section>
+        <section id="receipt" aria-live="polite" hidden>
+          <h2 id="action"></h2>
+          <p id="order-id"></p>
+          <div id="details"></div>
+          <p id="notice"></p>
+          <button id="reload" type="button">Получить заказ по ID</button>
+        </section>
+      </aside>
+    </form>
+  </main>
+  <template id="card">
+    <article class="card">
+      <img alt="" width="648" height="648">
+      <h2 class="product-name"></h2>
+      <div class="product-controls">
+        <strong class="price"></strong>
+        <div class="stepper">
+          <button class="minus" type="button">−</button>
+          <input type="number" value="0" min="0" max="50" step="1" required>
+          <button class="plus" type="button">+</button>
+        </div>
+      </div>
+    </article>
+  </template>
+  <script type="module" src="/checkout.js"></script>
+</body>
+</html>

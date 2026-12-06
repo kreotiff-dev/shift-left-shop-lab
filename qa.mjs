@@ -22,6 +22,8 @@ function main() {
     case 'setup': {
       if (windows && spawnSync('py', ['-3.12', '--version']).status === 0)
         return run('py', ['-3.12', 'tools/setup.py']);
+      if (!windows && spawnSync('python3.12', ['--version']).status === 0)
+        return run('python3.12', ['tools/setup.py']);
       return run(windows ? 'python' : 'python3', ['tools/setup.py']);
     }
     case 'spectral':

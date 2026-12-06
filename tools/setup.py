@@ -50,6 +50,8 @@ def install_oasdiff():
 
 if __name__ == "__main__":
     os.chdir(ROOT)
+    if sys.version_info < (3, 10):
+        sys.exit("Установите Python 3.12, заново откройте терминал и повторите node qa.mjs setup.")
     install_oasdiff()
     subprocess.run([sys.executable, "-m", "venv", ".venv"], check=True)
     python = ROOT / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")

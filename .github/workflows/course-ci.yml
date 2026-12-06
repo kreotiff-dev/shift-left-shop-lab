@@ -4,8 +4,12 @@ permissions:
   contents: read
 jobs:
   api:
-    runs-on: windows-latest
-    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,26 +17,15 @@ jobs:
           node-version: '24.11.1'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.10.11'
+          python-version: '3.12'
       - name: Установить инструменты
-        shell: pwsh
-        run: |
-          npm.cmd ci --ignore-scripts --no-audit --no-fund
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -m pip install -r requirements.txt
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          tar -xzf tools/oasdiff_1.33.0_windows_amd64.tar.gz -C tools
+        run: node qa.mjs setup
       - name: Проверить решение
-        shell: pwsh
-        run: |
-          $candidate = (Get-Content -Raw candidate.txt).Trim()
-          python gate.py $candidate --rules team-rules.yaml --cases catalog.json
-        env:
-          PYTHONUTF8: '1'
+        run: node qa.mjs gate --rules team-rules.yaml --cases catalog.json
       - name: Сохранить отчёт
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: api-check
+          name: api-check-${{ matrix.os }}
           path: reports/
           if-no-files-found: warn

@@ -48,7 +48,8 @@ def main():
         stages[step] = command(["node", "node_modules/@stoplight/spectral-cli/dist/index.js", "lint", spec,
                                 "--ruleset", args.rules, "--fail-severity=error", "--format", "json"])
         step = "oasdiff"
-        stages[step] = command(["tools/oasdiff.exe", "--config", "oasdiff-config.yaml", "breaking", base, spec,
+        oasdiff = ROOT / "tools" / ("oasdiff.exe" if os.name == "nt" else "oasdiff")
+        stages[step] = command([str(oasdiff), "--config", "oasdiff-config.yaml", "breaking", base, spec,
                                 "--fail-on", "WARN", "--format", "json"])
         if all(stages[name]["result"] == "pass" for name in ("spectral", "oasdiff")):
             step = "schemathesis"

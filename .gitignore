@@ -4,4 +4,5 @@ __pycache__/
 .hypothesis/
 reports/
 tools/oasdiff.exe
+tools/oasdiff
 tools/LICENSE
